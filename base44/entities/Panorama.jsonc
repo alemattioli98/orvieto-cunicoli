@@ -1,0 +1,129 @@
+{
+  "name": "Panorama",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Name of the panoramic location"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the location"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "URL of the 360\u00b0 equirectangular image"
+    },
+    "thumbnail_url": {
+      "type": "string",
+      "description": "Thumbnail image for navigation"
+    },
+    "lat": {
+      "type": "number",
+      "description": "GPS latitude of the panorama location"
+    },
+    "lng": {
+      "type": "number",
+      "description": "GPS longitude of the panorama location"
+    },
+    "cadastral_map_url": {
+      "type": "string",
+      "description": "URL of the cadastral plan image for this scene"
+    },
+    "tunnel_x": {
+      "type": "number",
+      "description": "Horizontal position (percent 0-100) of this scene on the tunnel map"
+    },
+    "tunnel_y": {
+      "type": "number",
+      "description": "Vertical position (percent 0-100) of this scene on the tunnel map"
+    },
+    "connections": {
+      "type": "array",
+      "description": "IDs of panoramas this scene is topologically connected to on the tunnel map (bidirectional edges)",
+      "items": {
+        "type": "string"
+      }
+    },
+    "hotspots": {
+      "type": "array",
+      "description": "Navigation hotspots linking to other panoramas",
+      "items": {
+        "type": "object",
+        "properties": {
+          "target_panorama_id": {
+            "type": "string"
+          },
+          "target_title": {
+            "type": "string"
+          },
+          "yaw": {
+            "type": "number"
+          },
+          "pitch": {
+            "type": "number"
+          },
+          "view_sequence": {
+            "type": "array",
+            "description": "Ordered list of camera orientations to animate through after arriving in the destination scene",
+            "items": {
+              "type": "object",
+              "properties": {
+                "yaw": {
+                  "type": "number"
+                },
+                "pitch": {
+                  "type": "number"
+                },
+                "duration_ms": {
+                  "type": "number",
+                  "description": "Time to hold this orientation before moving to the next (ms)"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "info_hotspots": {
+      "type": "array",
+      "description": "Informational hotspots with label/description/link",
+      "items": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "link_url": {
+            "type": "string"
+          },
+          "link_label": {
+            "type": "string"
+          },
+          "yaw": {
+            "type": "number"
+          },
+          "pitch": {
+            "type": "number"
+          }
+        }
+      }
+    },
+    "initial_yaw": {
+      "type": "number"
+    },
+    "initial_pitch": {
+      "type": "number"
+    },
+    "order": {
+      "type": "number"
+    }
+  },
+  "required": [
+    "title",
+    "image_url"
+  ]
+}

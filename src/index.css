@@ -1,0 +1,152 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Liquid-glass design system — dark, professional, Apple-inspired.
+   The whole app runs on this single dark theme (viewer + editor).
+   ───────────────────────────────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --background: 222 26% 7%;
+    --foreground: 210 30% 96%;
+    --card: 222 22% 11%;
+    --card-foreground: 210 30% 96%;
+    --popover: 222 24% 10%;
+    --popover-foreground: 210 30% 96%;
+    --primary: 213 94% 62%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 222 18% 16%;
+    --secondary-foreground: 210 30% 96%;
+    --muted: 222 16% 16%;
+    --muted-foreground: 215 16% 62%;
+    --accent: 213 94% 62%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 72% 56%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 16% 24%;
+    --input: 222 16% 20%;
+    --ring: 213 94% 62%;
+    --chart-1: 213 94% 62%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 85% 60%;
+    --chart-4: 280 65% 65%;
+    --chart-5: 340 75% 60%;
+    --radius: 0.85rem;
+    --sidebar-background: 222 24% 9%;
+    --sidebar-foreground: 210 20% 90%;
+    --sidebar-primary: 213 94% 62%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 18% 16%;
+    --sidebar-accent-foreground: 210 20% 90%;
+    --sidebar-border: 220 16% 22%;
+    --sidebar-ring: 213 94% 62%;
+
+    /* Glass tokens */
+    --glass-tint: 220 30% 14%;
+    --glass-stroke: 255 255 255;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html, body, #root {
+    height: 100%;
+  }
+
+  body {
+    @apply text-foreground;
+    font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'SF Pro Text',
+      'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    background-color: hsl(222 30% 5%);
+    background-image:
+      radial-gradient(1200px 820px at 12% -12%, hsla(213, 90%, 55%, 0.14), transparent 60%),
+      radial-gradient(1000px 720px at 112% 8%, hsla(265, 80%, 62%, 0.12), transparent 55%),
+      radial-gradient(960px 960px at 50% 128%, hsla(190, 90%, 52%, 0.08), transparent 60%);
+    background-attachment: fixed;
+  }
+}
+
+/* ── Liquid-glass surfaces ─────────────────────────────────────────────── */
+@layer components {
+  .glass {
+    background: rgba(var(--glass-stroke), 0.06);
+    backdrop-filter: blur(20px) saturate(170%);
+    -webkit-backdrop-filter: blur(20px) saturate(170%);
+    border: 1px solid rgba(var(--glass-stroke), 0.12);
+    box-shadow:
+      0 10px 34px rgba(0, 0, 0, 0.40),
+      inset 0 1px 0 rgba(var(--glass-stroke), 0.16),
+      inset 0 0 0 0.5px rgba(var(--glass-stroke), 0.04);
+  }
+
+  /* For chrome over busy/bright content — more opaque, reads reliably */
+  .glass-strong {
+    background: hsla(var(--glass-tint), 0.72);
+    backdrop-filter: blur(26px) saturate(180%);
+    -webkit-backdrop-filter: blur(26px) saturate(180%);
+    border: 1px solid rgba(var(--glass-stroke), 0.12);
+    box-shadow:
+      0 16px 48px rgba(0, 0, 0, 0.50),
+      inset 0 1px 0 rgba(var(--glass-stroke), 0.18);
+  }
+
+  /* Small interactive pill (chips, control buttons) */
+  .glass-pill {
+    background: rgba(var(--glass-stroke), 0.08);
+    backdrop-filter: blur(14px) saturate(160%);
+    -webkit-backdrop-filter: blur(14px) saturate(160%);
+    border: 1px solid rgba(var(--glass-stroke), 0.14);
+    box-shadow:
+      0 2px 10px rgba(0, 0, 0, 0.30),
+      inset 0 1px 0 rgba(var(--glass-stroke), 0.18);
+    transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+  }
+  .glass-pill:hover {
+    background: rgba(var(--glass-stroke), 0.14);
+    border-color: rgba(var(--glass-stroke), 0.22);
+  }
+  .glass-pill:active { transform: scale(0.97); }
+
+  .glass-pill-active {
+    background: hsla(var(--accent), 0.85) !important;
+    border-color: hsla(var(--accent), 0.6) !important;
+    box-shadow: 0 4px 16px hsla(var(--accent), 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
+  }
+
+  /* Hairline divider that catches a little light */
+  .hairline {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(var(--glass-stroke), 0.16), transparent);
+  }
+}
+
+/* ── Refined translucent scrollbars ────────────────────────────────────── */
+@layer utilities {
+  .scrollbar-glass {
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+  }
+}
+
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 999px;
+  border: 2px solid transparent;
+  background-clip: padding-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.26);
+  background-clip: padding-box;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+}
