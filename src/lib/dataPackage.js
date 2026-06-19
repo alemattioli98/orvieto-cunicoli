@@ -25,7 +25,8 @@ function base64ToBlob(b64, type) {
   return new Blob([bytes], { type: type || 'application/octet-stream' });
 }
 
-// Collect every file key referenced by a scene (image refs + PDF keys).
+// Collect every file key referenced by a scene (image refs + PDF keys),
+// including per-pin attachments inside info_hotspots.
 function sceneFileKeys(p) {
   const keys = [];
   ['image_url', 'thumbnail_url', 'cadastral_map_url'].forEach((f) => {
@@ -33,6 +34,10 @@ function sceneFileKeys(p) {
   });
   ['visura_pdf_key', 'sezione_pdf_key'].forEach((f) => {
     if (p[f]) keys.push(p[f]);
+  });
+  (p.info_hotspots || []).forEach((h) => {
+    if (isRef(h.image_url)) keys.push(refKey(h.image_url));
+    if (h.pdf_key) keys.push(h.pdf_key);
   });
   return keys;
 }

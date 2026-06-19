@@ -4,7 +4,9 @@ import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import { Label } from '@/components/ui/label';
 import { Textarea } from '@/components/ui/textarea';
-import { X, Crosshair, MousePointer, Trash2, Info } from 'lucide-react';
+import { X, Crosshair, MousePointer, Trash2, Info, Upload, ImagePlus, FileText, Loader2 } from 'lucide-react';
+import { storeAsset, resolveAsset } from '@/lib/assets';
+import { putFile, deleteFile } from '@/lib/fileStore';
 
 /**
  * Info hotspot editor — same 3D interaction as HotspotEditor but for amber info pins.
@@ -193,12 +195,47 @@ export default function InfoHotspotEditor({ imageUrl, hotspots = [], onChange })
   const updateField = (field, value) => {
     onChange(hotspots.map((h, i) => i === selected ? { ...h, [field]: value } : h));
   };
+  const updateFields = (patch) => {
+    onChange(hotspots.map((h, i) => i === selected ? { ...h, ...patch } : h));
+  };
   const deleteSelected = () => {
     onChange(hotspots.filter((_, i) => i !== selected));
     setSelected(null);
   };
 
   const sel = selected !== null ? hotspots[selected] : null;
+
+  // ── Per-pin image + PDF attachments (stored in IndexedDB) ───────────────────
+  const [busyImg, setBusyImg] = useState(false);
+  const [busyPdf, setBusyPdf] = useState(false);
+  const [imgPreview, setImgPreview] = useState('');
+  useEffect(() => { resolveAsset(sel?.image_url).then(setImgPreview); }, [sel?.image_url]);
+
+  const uploadPinImage = async (file) => {
+    if (!file || !file.type.startsWith('image/')) return;
+    setBusyImg(true);
+    if (sel?.image_url) deleteFile(sel.image_url.replace('idb://', ''));
+    const ref = await storeAsset(file, 'pinimg');
+    updateField('image_url', ref);
+    setBusyImg(false);
+  };
+  const removePinImage = () => {
+    if (sel?.image_url) deleteFile(sel.image_url.replace('idb://', ''));
+    updateField('image_url', '');
+  };
+  const uploadPinPdf = async (file) => {
+    if (!file || file.type !== 'application/pdf') return;
+    setBusyPdf(true);
+    if (sel?.pdf_key) deleteFile(sel.pdf_key);
+    const key = `pinpdf_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
+    await putFile(key, file);
+    updateFields({ pdf_key: key, pdf_name: file.name });
+    setBusyPdf(false);
+  };
+  const removePinPdf = () => {
+    if (sel?.pdf_key) deleteFile(sel.pdf_key);
+    updateFields({ pdf_key: '', pdf_name: '' });
+  };
 
   return (
     <div className="flex flex-col gap-4">
@@ -230,13 +267,13 @@ export default function InfoHotspotEditor({ imageUrl, hotspots = [], onChange })
 
       {/* Selected pin editor */}
       {sel && (
-        <div className="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
+        <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 space-y-3">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-2">
               <div className="w-6 h-6 rounded-full bg-amber-500 flex items-center justify-center">
                 <Info className="w-3.5 h-3.5 text-white" />
               </div>
-              <p className="text-sm font-semibold text-amber-900">Pin {selected + 1}</p>
+              <p className="text-sm font-semibold text-amber-200">Pin {selected + 1}</p>
             </div>
             <div className="flex gap-1">
               <Button type="button" variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={deleteSelected}>
@@ -266,6 +303,51 @@ export default function InfoHotspotEditor({ imageUrl, hotspots = [], onChange })
               <Input value={sel.link_label || ''} onChange={e => updateField('link_label', e.target.value)} placeholder="Scopri di più" />
             </div>
           </div>
+          {/* Image attachment */}
+          <div className="space-y-1">
+            <Label className="text-xs">Immagine (mostrata nel popup)</Label>
+            {sel.image_url ? (
+              <div className="relative rounded-lg overflow-hidden border border-border h-24 group bg-black/20">
+                <img src={imgPreview} alt="Anteprima" className="w-full h-full object-contain" />
+                <div className="absolute inset-0 bg-black/50 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                  <label className="cursor-pointer bg-white text-black px-2.5 py-1.5 rounded-md text-xs font-medium flex items-center gap-1.5 hover:bg-white/90">
+                    <input type="file" accept="image/*" className="hidden" onChange={e => uploadPinImage(e.target.files?.[0])} />
+                    {busyImg ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />} Cambia
+                  </label>
+                  <button type="button" onClick={removePinImage} className="bg-red-500 text-white px-2.5 py-1.5 rounded-md text-xs font-medium hover:bg-red-600">Rimuovi</button>
+                </div>
+              </div>
+            ) : (
+              <label className="flex items-center justify-center gap-2 border-2 border-dashed border-border rounded-lg py-3 cursor-pointer hover:border-primary/50 hover:bg-muted/40 transition-colors text-sm text-muted-foreground">
+                <input type="file" accept="image/*" className="hidden" onChange={e => uploadPinImage(e.target.files?.[0])} />
+                {busyImg ? <Loader2 className="w-4 h-4 animate-spin" /> : <ImagePlus className="w-4 h-4" />}
+                {busyImg ? 'Caricamento...' : 'Carica immagine'}
+              </label>
+            )}
+          </div>
+
+          {/* PDF attachment */}
+          <div className="space-y-1">
+            <Label className="text-xs">Documento PDF (apribile dal popup)</Label>
+            {sel.pdf_key ? (
+              <div className="flex items-center gap-2 rounded-lg border border-border bg-muted/40 px-3 py-2">
+                <FileText className="w-4 h-4 text-primary flex-shrink-0" />
+                <span className="text-xs truncate flex-1">{sel.pdf_name || 'documento.pdf'}</span>
+                <label className="cursor-pointer text-xs font-medium text-primary flex items-center gap-1 px-1.5 py-1 rounded hover:bg-white/10">
+                  <input type="file" accept="application/pdf" className="hidden" onChange={e => uploadPinPdf(e.target.files?.[0])} />
+                  {busyPdf ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Upload className="w-3.5 h-3.5" />} Sostituisci
+                </label>
+                <button type="button" onClick={removePinPdf} className="p-1 rounded text-muted-foreground hover:text-red-500 hover:bg-white/10" title="Rimuovi PDF"><X className="w-4 h-4" /></button>
+              </div>
+            ) : (
+              <label className="flex items-center justify-center gap-2 border-2 border-dashed border-border rounded-lg py-3 cursor-pointer hover:border-primary/50 hover:bg-muted/40 transition-colors text-sm text-muted-foreground">
+                <input type="file" accept="application/pdf" className="hidden" onChange={e => uploadPinPdf(e.target.files?.[0])} />
+                {busyPdf ? <Loader2 className="w-4 h-4 animate-spin" /> : <FileText className="w-4 h-4" />}
+                {busyPdf ? 'Caricamento...' : 'Carica PDF'}
+              </label>
+            )}
+          </div>
+
           <div className="grid grid-cols-2 gap-3">
             <div className="space-y-1">
               <Label className="text-xs">Yaw (°)</Label>
@@ -289,7 +371,7 @@ export default function InfoHotspotEditor({ imageUrl, hotspots = [], onChange })
                 key={i}
                 onClick={() => { setSelected(i); setPlacing(false); }}
                 className={`flex items-center gap-3 px-3 py-2.5 rounded-xl border cursor-pointer transition-colors ${
-                  selected === i ? 'bg-amber-50 border-amber-300' : 'bg-muted/40 border-border hover:bg-muted'
+                  selected === i ? 'bg-amber-500/10 border-amber-500/40' : 'bg-muted/40 border-border hover:bg-muted'
                 }`}
               >
                 <div className="w-7 h-7 rounded-full bg-amber-500/20 flex items-center justify-center flex-shrink-0">

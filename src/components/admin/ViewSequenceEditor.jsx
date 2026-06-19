@@ -253,15 +253,15 @@ export default function ViewSequenceEditor({ panorama, sourceTitle = 'questa sce
               Orienta la camera sulla <strong>prima cosa che si vede</strong> arrivando in <strong>"{panorama.title}"</strong> da <strong>"{sourceTitle}"</strong>, poi premi il pulsante.
             </p>
             {arrivalStep && (
-              <div className="flex items-center gap-2 text-xs bg-green-50 border border-green-200 rounded-lg px-3 py-2">
+              <div className="flex items-center gap-2 text-xs bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-2">
                 <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
-                <span className="text-green-800">
+                <span className="text-emerald-300">
                   Vista salvata: <strong>Yaw {arrivalStep.yaw}° · Pitch {arrivalStep.pitch}°</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => animateTo(arrivalStep.yaw, arrivalStep.pitch, 600)}
-                  className="ml-auto text-green-600 hover:text-green-800 underline text-[11px]"
+                  className="ml-auto text-green-600 hover:text-emerald-300 underline text-[11px]"
                 >
                   Mostra
                 </button>
@@ -283,7 +283,7 @@ export default function ViewSequenceEditor({ panorama, sourceTitle = 'questa sce
       {activeTab === 'sequence' && (
         <div className="space-y-2">
           {!arrivalStep && (
-            <div className="text-xs text-amber-700 bg-amber-50 border border-amber-200 rounded-lg px-3 py-2">
+            <div className="text-xs text-amber-700 bg-amber-500/10 border border-amber-500/30 rounded-lg px-3 py-2">
               Prima imposta una <strong>Vista di arrivo</strong> per abilitare la sequenza.
             </div>
           )}
@@ -323,17 +323,17 @@ export default function ViewSequenceEditor({ panorama, sourceTitle = 'questa sce
               ) : (
                 <div className="space-y-1.5">
                   {/* show arrival as step 0 (read-only reference) */}
-                  <div className="flex items-center gap-2 px-2.5 py-2 rounded-xl border border-green-200 bg-green-50/60">
+                  <div className="flex items-center gap-2 px-2.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10/60">
                     <div className="w-5 h-5 rounded-full bg-green-500 text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">▶</div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[10px] font-semibold text-green-800">Arrivo → Yaw {arrivalStep.yaw}° · Pitch {arrivalStep.pitch}°</p>
+                      <p className="text-[10px] font-semibold text-emerald-300">Arrivo → Yaw {arrivalStep.yaw}° · Pitch {arrivalStep.pitch}°</p>
                     </div>
                   </div>
 
                   {sequenceSteps.map((step, idx) => (
                     <div
                       key={idx}
-                      className="flex items-start gap-2 p-2.5 rounded-xl border border-border bg-card group hover:border-blue-300 transition-colors"
+                      className="flex items-start gap-2 p-2.5 rounded-xl border border-border bg-card group hover:border-blue-500/40 transition-colors"
                     >
                       <div className="flex flex-col items-center gap-0.5 flex-shrink-0">
                         <button

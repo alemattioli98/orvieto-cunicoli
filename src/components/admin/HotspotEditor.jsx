@@ -380,16 +380,16 @@ export default function HotspotEditor({ imageUrl, hotspots, onChange, allPanoram
 
           {/* Pending: choose destination */}
           {pendingPos && (
-            <div className="flex-1 flex flex-col rounded-2xl border-2 border-amber-300 bg-amber-50 overflow-hidden">
-              <div className="bg-amber-400/30 px-4 py-3 border-b border-amber-200 flex-shrink-0">
-                <p className="text-sm font-bold text-amber-900">📍 Freccia posizionata</p>
+            <div className="flex-1 flex flex-col rounded-2xl border-2 border-amber-500/40 bg-amber-500/10 overflow-hidden">
+              <div className="bg-amber-400/30 px-4 py-3 border-b border-amber-500/30 flex-shrink-0">
+                <p className="text-sm font-bold text-amber-200">📍 Freccia posizionata</p>
                 <p className="text-xs text-amber-700 mt-0.5">Yaw {pendingPos.yaw}° · Pitch {pendingPos.pitch}°</p>
-                <p className="text-xs text-amber-800 mt-1 font-medium">Dove porta questa freccia?</p>
+                <p className="text-xs text-amber-300 mt-1 font-medium">Dove porta questa freccia?</p>
               </div>
               <div className="flex-1 overflow-y-auto p-3 space-y-2">
                 {otherPanoramas.map(p => (
                   <button key={p.id} type="button" onClick={() => confirmPending(p.id)}
-                    className="w-full flex items-center gap-2.5 p-2 rounded-xl border border-amber-200 bg-white hover:bg-amber-50 hover:border-amber-400 transition-all text-left group">
+                    className="w-full flex items-center gap-2.5 p-2 rounded-xl border border-amber-500/30 bg-white hover:bg-amber-500/10 hover:border-amber-400 transition-all text-left group">
                     <div className="w-10 h-10 rounded-lg overflow-hidden flex-shrink-0 bg-amber-100">
                       {(p.thumbnail_url || p.image_url) && <img src={p.thumbnail_url || p.image_url} alt={p.title} className="w-full h-full object-cover" />}
                     </div>
@@ -408,10 +408,10 @@ export default function HotspotEditor({ imageUrl, hotspots, onChange, allPanoram
 
           {/* Selected hotspot header */}
           {!pendingPos && selectedHs && (
-            <div className="rounded-2xl border-2 border-blue-300 bg-blue-50 overflow-hidden">
-              <div className="bg-blue-100 px-4 py-3 border-b border-blue-200 flex items-center justify-between">
+            <div className="rounded-2xl border-2 border-blue-500/40 bg-blue-500/10 overflow-hidden">
+              <div className="bg-blue-100 px-4 py-3 border-b border-blue-500/30 flex items-center justify-between">
                 <div>
-                  <p className="text-sm font-bold text-blue-900 flex items-center gap-1.5">
+                  <p className="text-sm font-bold text-blue-200 flex items-center gap-1.5">
                     <Navigation className="w-4 h-4" /> Freccia {selected + 1}
                   </p>
                   {selectedHs.target_title && (
@@ -425,7 +425,7 @@ export default function HotspotEditor({ imageUrl, hotspots, onChange, allPanoram
               <div className="p-3 space-y-3">
                 {/* Position */}
                 <div className="space-y-1.5">
-                  <p className="text-[10px] font-bold text-blue-800 uppercase tracking-wider">Posizione freccia</p>
+                  <p className="text-[10px] font-bold text-blue-300 uppercase tracking-wider">Posizione freccia</p>
                   <div className="grid grid-cols-2 gap-2">
                     <div>
                       <Label className="text-xs text-blue-700">Yaw (°)</Label>
@@ -439,7 +439,7 @@ export default function HotspotEditor({ imageUrl, hotspots, onChange, allPanoram
                 </div>
                 {/* Destination */}
                 <div className="space-y-1.5">
-                  <p className="text-[10px] font-bold text-blue-800 uppercase tracking-wider">Scena destinazione</p>
+                  <p className="text-[10px] font-bold text-blue-300 uppercase tracking-wider">Scena destinazione</p>
                   <Select value={selectedHs.target_panorama_id} onValueChange={val => updateSelected('target_panorama_id', val)}>
                     <SelectTrigger className="h-8 text-sm"><SelectValue placeholder="Seleziona scena..." /></SelectTrigger>
                     <SelectContent>
@@ -500,7 +500,7 @@ export default function HotspotEditor({ imageUrl, hotspots, onChange, allPanoram
               return (
                 <div key={i} onClick={() => { setSelected(i); setPendingPos(null); }}
                   className={`flex items-center gap-3 px-3 py-2 rounded-xl border cursor-pointer transition-all ${
-                    isSelected ? 'bg-blue-50 border-blue-300 shadow-sm' : 'bg-muted/30 border-border hover:bg-muted/60 hover:border-blue-200'
+                    isSelected ? 'bg-blue-500/10 border-blue-500/40 shadow-sm' : 'bg-muted/30 border-border hover:bg-muted/60 hover:border-blue-500/30'
                   }`}
                 >
                   <div className="w-8 h-8 rounded-lg overflow-hidden flex-shrink-0 bg-muted">
