@@ -106,7 +106,7 @@ function CtrlBtn({ onClick, title, active, children }) {
     <button
       onClick={onClick}
       title={title}
-      className={`w-10 h-10 rounded-full flex items-center justify-center text-white glass-pill ${active ? 'glass-pill-active' : ''}`}
+      className={`w-11 h-11 rounded-full flex items-center justify-center text-white glass-pill ${active ? 'glass-pill-active' : ''}`}
     >
       {children}
     </button>

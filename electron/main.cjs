@@ -1,4 +1,4 @@
-const { app, BrowserWindow, protocol, shell } = require('electron');
+const { app, BrowserWindow, protocol, shell, dialog } = require('electron');
 const path = require('path');
 const fs = require('fs');
 
@@ -7,22 +7,40 @@ const SMOKE = process.env.SMOKE === '1';
 const DIST = path.join(__dirname, '..', 'dist');
 
 // ── Auto-update from GitHub Releases ──────────────────────────────────────
-// When a new version is published on GitHub (electron-builder --publish),
-// installed apps that are online will detect, download and install it on quit.
-// Guarded so it never crashes when updates aren't configured/available.
+// On launch (when online) the app checks GitHub for a newer version, downloads
+// it, and — once ready — asks the user to restart. The restart applies the
+// update silently (NSIS oneClick), so it is NOT a manual reinstall.
+// Guarded so it never crashes when updates aren't available/configured.
 // NOTE: macOS auto-update requires a *signed* app; unsigned mac builds skip it.
-function setupAutoUpdate() {
+function setupAutoUpdate(win) {
   if (isDev || SMOKE || !app.isPackaged) return;
-  try {
-    const { autoUpdater } = require('electron-updater');
-    autoUpdater.autoDownload = true;
-    autoUpdater.on('error', (err) => console.log('[updater] error:', err?.message || err));
-    autoUpdater.on('update-available', (i) => console.log('[updater] update available:', i?.version));
-    autoUpdater.on('update-downloaded', (i) => console.log('[updater] downloaded:', i?.version, '— installs on quit'));
-    autoUpdater.checkForUpdatesAndNotify().catch((e) => console.log('[updater] check skipped:', e?.message || e));
-  } catch (e) {
-    console.log('[updater] disabled:', e?.message || e);
-  }
+  let autoUpdater;
+  try { ({ autoUpdater } = require('electron-updater')); } catch (e) { console.log('[updater] unavailable:', e?.message); return; }
+
+  autoUpdater.autoDownload = true;
+  autoUpdater.autoInstallOnAppQuit = true;
+
+  autoUpdater.on('error', (err) => console.log('[updater] error:', err?.message || err));
+  autoUpdater.on('checking-for-update', () => console.log('[updater] checking…'));
+  autoUpdater.on('update-available', (i) => console.log('[updater] available:', i?.version));
+  autoUpdater.on('update-not-available', () => console.log('[updater] up to date'));
+  autoUpdater.on('download-progress', (p) => console.log(`[updater] ${Math.round(p.percent)}%`));
+
+  autoUpdater.on('update-downloaded', async (info) => {
+    console.log('[updater] downloaded:', info?.version);
+    const { response } = await dialog.showMessageBox(win, {
+      type: 'info',
+      buttons: ['Riavvia e aggiorna', 'Più tardi'],
+      defaultId: 0,
+      cancelId: 1,
+      title: 'Aggiornamento disponibile',
+      message: `È disponibile la versione ${info?.version}.`,
+      detail: 'L’aggiornamento è stato scaricato. Riavvia l’app per installarlo automaticamente (nessuna reinstallazione manuale).',
+    });
+    if (response === 0) setImmediate(() => autoUpdater.quitAndInstall());
+  });
+
+  autoUpdater.checkForUpdates().catch((e) => console.log('[updater] check skipped:', e?.message || e));
 }
 
 const MIME = {
@@ -101,8 +119,8 @@ app.whenReady().then(() => {
     }
   });
 
-  createWindow();
-  setupAutoUpdate();
+  const win = createWindow();
+  setupAutoUpdate(win);
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();

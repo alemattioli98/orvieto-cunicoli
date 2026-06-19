@@ -35,7 +35,7 @@ export default function TopBar({ currentPanorama, panoramas, onSelect, showInfo,
           {currentPanorama?.description && (
             <button
               onClick={onToggleInfo}
-              className={`ml-1 w-7 h-7 rounded-full flex items-center justify-center transition-all ${showInfo ? 'glass-pill glass-pill-active' : 'glass-pill'}`}
+              className={`ml-1 w-9 h-9 rounded-full flex items-center justify-center transition-all ${showInfo ? 'glass-pill glass-pill-active' : 'glass-pill'}`}
               title="Info scena"
             >
               <Info className="w-3.5 h-3.5 text-white" />

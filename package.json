@@ -1,7 +1,7 @@
 {
   "name": "orvieto-cunicoli",
   "private": true,
-  "version": "2.1.0",
+  "version": "2.2.0",
   "type": "module",
   "main": "electron/main.cjs",
   "scripts": {
@@ -47,9 +47,10 @@
       "artifactName": "${productName}-${version}-win-${arch}.${ext}"
     },
     "nsis": {
-      "oneClick": false,
-      "allowToChangeInstallationDirectory": true,
-      "perMachine": false
+      "oneClick": true,
+      "perMachine": false,
+      "allowElevation": true,
+      "deleteAppDataOnUninstall": false
     },
     "linux": {
       "target": [
