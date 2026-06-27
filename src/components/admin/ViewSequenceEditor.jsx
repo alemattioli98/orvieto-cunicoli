@@ -217,10 +217,10 @@ export default function ViewSequenceEditor({ panorama, sourceTitle = 'questa sce
         {/* Live coords */}
         <div className="absolute bottom-2 left-2 flex gap-1.5 pointer-events-none">
           <span className="text-[11px] font-mono text-white/80 bg-black/60 px-2 py-0.5 rounded-full">
-            Y <span className="text-blue-300 font-bold">{liveYaw}°</span>
+            Y <span className="text-blue-700 dark:text-blue-300 font-bold">{liveYaw}°</span>
           </span>
           <span className="text-[11px] font-mono text-white/80 bg-black/60 px-2 py-0.5 rounded-full">
-            P <span className="text-blue-300 font-bold">{livePitch}°</span>
+            P <span className="text-blue-700 dark:text-blue-300 font-bold">{livePitch}°</span>
           </span>
         </div>
 
@@ -255,13 +255,13 @@ export default function ViewSequenceEditor({ panorama, sourceTitle = 'questa sce
             {arrivalStep && (
               <div className="flex items-center gap-2 text-xs bg-emerald-500/10 border border-emerald-500/30 rounded-lg px-3 py-2">
                 <CheckCircle2 className="w-4 h-4 text-green-500 flex-shrink-0" />
-                <span className="text-emerald-300">
+                <span className="text-emerald-700 dark:text-emerald-300">
                   Vista salvata: <strong>Yaw {arrivalStep.yaw}° · Pitch {arrivalStep.pitch}°</strong>
                 </span>
                 <button
                   type="button"
                   onClick={() => animateTo(arrivalStep.yaw, arrivalStep.pitch, 600)}
-                  className="ml-auto text-green-600 hover:text-emerald-300 underline text-[11px]"
+                  className="ml-auto text-green-600 hover:text-emerald-700 dark:text-emerald-300 underline text-[11px]"
                 >
                   Mostra
                 </button>
@@ -326,7 +326,7 @@ export default function ViewSequenceEditor({ panorama, sourceTitle = 'questa sce
                   <div className="flex items-center gap-2 px-2.5 py-2 rounded-xl border border-emerald-500/30 bg-emerald-500/10/60">
                     <div className="w-5 h-5 rounded-full bg-green-500 text-white text-[10px] font-bold flex items-center justify-center flex-shrink-0">▶</div>
                     <div className="flex-1 min-w-0">
-                      <p className="text-[10px] font-semibold text-emerald-300">Arrivo → Yaw {arrivalStep.yaw}° · Pitch {arrivalStep.pitch}°</p>
+                      <p className="text-[10px] font-semibold text-emerald-700 dark:text-emerald-300">Arrivo → Yaw {arrivalStep.yaw}° · Pitch {arrivalStep.pitch}°</p>
                     </div>
                   </div>
 

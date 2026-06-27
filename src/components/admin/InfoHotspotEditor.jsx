@@ -273,7 +273,7 @@ export default function InfoHotspotEditor({ imageUrl, hotspots = [], onChange })
               <div className="w-6 h-6 rounded-full bg-amber-500 flex items-center justify-center">
                 <Info className="w-3.5 h-3.5 text-white" />
               </div>
-              <p className="text-sm font-semibold text-amber-200">Pin {selected + 1}</p>
+              <p className="text-sm font-semibold text-amber-700 dark:text-amber-200">Pin {selected + 1}</p>
             </div>
             <div className="flex gap-1">
               <Button type="button" variant="ghost" size="icon" className="h-7 w-7 text-destructive" onClick={deleteSelected}>

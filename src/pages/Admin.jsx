@@ -107,7 +107,7 @@ export default function Admin() {
 
   return (
     <div className="fixed inset-0 flex flex-col bg-background">
-      <div className="flex items-center justify-between px-5 py-3 glass-strong flex-shrink-0" style={{ borderRadius: 0, borderTop: 'none', borderLeft: 'none', borderRight: 'none' }}>
+      <div className="flex items-center justify-between px-5 py-3 surface-bar flex-shrink-0">
         <div className="flex items-center gap-3">
           <Map className="w-5 h-5 text-primary" />
           <h1 className="text-lg font-bold">Editor Mappa Percorsi</h1>

@@ -183,10 +183,10 @@ export default function DestinationPreview({ panorama, targetYaw = 0, targetPitc
       >
         <div className="flex items-center gap-2">
           <span className="text-white/70 text-[11px] font-mono bg-black/40 px-2 py-0.5 rounded-full">
-            Yaw <span className="text-blue-300 font-bold">{liveYaw}°</span>
+            Yaw <span className="text-blue-700 dark:text-blue-300 font-bold">{liveYaw}°</span>
           </span>
           <span className="text-white/70 text-[11px] font-mono bg-black/40 px-2 py-0.5 rounded-full">
-            Pitch <span className="text-blue-300 font-bold">{livePitch}°</span>
+            Pitch <span className="text-blue-700 dark:text-blue-300 font-bold">{livePitch}°</span>
           </span>
         </div>
         {!readonly && (

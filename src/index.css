@@ -3,48 +3,104 @@
 @tailwind utilities;
 
 /* ─────────────────────────────────────────────────────────────────────────
-   Liquid-glass design system — dark, professional, Apple-inspired.
-   The whole app runs on this single dark theme (viewer + editor).
+   Liquid-glass design system — system-driven light/dark (Apple HIG inspired).
+   Default :root = LIGHT. Dark tokens apply automatically via prefers-color-scheme.
+   Document surfaces (editor, admin, 404) follow the system theme; the 360° tour
+   chrome and fullscreen modals stay on dark glass (legible over photos).
    ───────────────────────────────────────────────────────────────────────── */
 @layer base {
   :root {
-    --background: 222 26% 7%;
-    --foreground: 210 30% 96%;
-    --card: 222 22% 11%;
-    --card-foreground: 210 30% 96%;
-    --popover: 222 24% 10%;
-    --popover-foreground: 210 30% 96%;
-    --primary: 213 94% 62%;
+    --background: 210 40% 98%;
+    --foreground: 222 32% 12%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 32% 12%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 32% 12%;
+    --primary: 213 90% 52%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 222 18% 16%;
-    --secondary-foreground: 210 30% 96%;
-    --muted: 222 16% 16%;
-    --muted-foreground: 215 16% 62%;
-    --accent: 213 94% 62%;
+    --secondary: 210 30% 94%;
+    --secondary-foreground: 222 30% 18%;
+    --muted: 210 30% 94%;
+    --muted-foreground: 215 16% 42%;
+    --accent: 213 90% 52%;
     --accent-foreground: 0 0% 100%;
-    --destructive: 0 72% 56%;
+    --destructive: 0 72% 50%;
     --destructive-foreground: 0 0% 100%;
-    --border: 220 16% 24%;
-    --input: 222 16% 20%;
-    --ring: 213 94% 62%;
-    --chart-1: 213 94% 62%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 85% 60%;
-    --chart-4: 280 65% 65%;
-    --chart-5: 340 75% 60%;
+    --border: 214 22% 86%;
+    --input: 214 22% 86%;
+    --ring: 213 90% 52%;
+    --chart-1: 213 90% 52%;
+    --chart-2: 160 60% 40%;
+    --chart-3: 30 85% 50%;
+    --chart-4: 280 60% 55%;
+    --chart-5: 340 70% 52%;
     --radius: 0.85rem;
-    --sidebar-background: 222 24% 9%;
-    --sidebar-foreground: 210 20% 90%;
-    --sidebar-primary: 213 94% 62%;
+    --sidebar-background: 210 36% 96%;
+    --sidebar-foreground: 222 24% 22%;
+    --sidebar-primary: 213 90% 52%;
     --sidebar-primary-foreground: 0 0% 100%;
-    --sidebar-accent: 222 18% 16%;
-    --sidebar-accent-foreground: 210 20% 90%;
-    --sidebar-border: 220 16% 22%;
-    --sidebar-ring: 213 94% 62%;
+    --sidebar-accent: 210 30% 92%;
+    --sidebar-accent-foreground: 222 24% 22%;
+    --sidebar-border: 214 22% 84%;
+    --sidebar-ring: 213 90% 52%;
 
-    /* Glass tokens */
+    /* Glass tokens (used by always-dark surfaces) */
     --glass-tint: 220 30% 14%;
     --glass-stroke: 255 255 255;
+
+    /* Theme-aware page background gradient */
+    --bg-base: 210 40% 97%;
+    --bg-g1: 213 90% 60%;
+    --bg-g2: 265 80% 65%;
+    --bg-g3: 190 90% 55%;
+    --bg-a1: 0.10;
+    --bg-a2: 0.08;
+    --bg-a3: 0.06;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --background: 222 26% 7%;
+      --foreground: 210 30% 96%;
+      --card: 222 22% 11%;
+      --card-foreground: 210 30% 96%;
+      --popover: 222 24% 10%;
+      --popover-foreground: 210 30% 96%;
+      --primary: 213 94% 62%;
+      --primary-foreground: 0 0% 100%;
+      --secondary: 222 18% 16%;
+      --secondary-foreground: 210 30% 96%;
+      --muted: 222 16% 16%;
+      --muted-foreground: 215 16% 62%;
+      --accent: 213 94% 62%;
+      --accent-foreground: 0 0% 100%;
+      --destructive: 0 72% 56%;
+      --destructive-foreground: 0 0% 100%;
+      --border: 220 16% 24%;
+      --input: 222 16% 20%;
+      --ring: 213 94% 62%;
+      --chart-1: 213 94% 62%;
+      --chart-2: 160 60% 45%;
+      --chart-3: 30 85% 60%;
+      --chart-4: 280 65% 65%;
+      --chart-5: 340 75% 60%;
+      --sidebar-background: 222 24% 9%;
+      --sidebar-foreground: 210 20% 90%;
+      --sidebar-primary: 213 94% 62%;
+      --sidebar-primary-foreground: 0 0% 100%;
+      --sidebar-accent: 222 18% 16%;
+      --sidebar-accent-foreground: 210 20% 90%;
+      --sidebar-border: 220 16% 22%;
+      --sidebar-ring: 213 94% 62%;
+
+      --bg-base: 222 30% 5%;
+      --bg-g1: 213 90% 55%;
+      --bg-g2: 265 80% 62%;
+      --bg-g3: 190 90% 52%;
+      --bg-a1: 0.14;
+      --bg-a2: 0.12;
+      --bg-a3: 0.08;
+    }
   }
 }
 
@@ -63,16 +119,16 @@
       'Inter', system-ui, 'Segoe UI', Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: hsl(222 30% 5%);
+    background-color: hsl(var(--bg-base));
     background-image:
-      radial-gradient(1200px 820px at 12% -12%, hsla(213, 90%, 55%, 0.14), transparent 60%),
-      radial-gradient(1000px 720px at 112% 8%, hsla(265, 80%, 62%, 0.12), transparent 55%),
-      radial-gradient(960px 960px at 50% 128%, hsla(190, 90%, 52%, 0.08), transparent 60%);
+      radial-gradient(1200px 820px at 12% -12%, hsla(var(--bg-g1), var(--bg-a1)), transparent 60%),
+      radial-gradient(1000px 720px at 112% 8%, hsla(var(--bg-g2), var(--bg-a2)), transparent 55%),
+      radial-gradient(960px 960px at 50% 128%, hsla(var(--bg-g3), var(--bg-a3)), transparent 60%);
     background-attachment: fixed;
   }
 }
 
-/* ── Liquid-glass surfaces ─────────────────────────────────────────────── */
+/* ── Liquid-glass surfaces (always dark: over photos / dark overlays) ────── */
 @layer components {
   .glass {
     background: rgba(var(--glass-stroke), 0.06);
@@ -85,7 +141,6 @@
       inset 0 0 0 0.5px rgba(var(--glass-stroke), 0.04);
   }
 
-  /* For chrome over busy/bright content — more opaque, reads reliably */
   .glass-strong {
     background: hsla(var(--glass-tint), 0.72);
     backdrop-filter: blur(26px) saturate(180%);
@@ -96,7 +151,6 @@
       inset 0 1px 0 rgba(var(--glass-stroke), 0.18);
   }
 
-  /* Small interactive pill (chips, control buttons) */
   .glass-pill {
     background: rgba(var(--glass-stroke), 0.08);
     backdrop-filter: blur(14px) saturate(160%);
@@ -119,10 +173,17 @@
     box-shadow: 0 4px 16px hsla(var(--accent), 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.25) !important;
   }
 
-  /* Hairline divider that catches a little light */
   .hairline {
     height: 1px;
     background: linear-gradient(90deg, transparent, rgba(var(--glass-stroke), 0.16), transparent);
+  }
+
+  /* Theme-aware frosted header for document surfaces (editor/admin) */
+  .surface-bar {
+    background: hsl(var(--card) / 0.82);
+    backdrop-filter: blur(20px) saturate(160%);
+    -webkit-backdrop-filter: blur(20px) saturate(160%);
+    border-bottom: 1px solid hsl(var(--border));
   }
 }
 
@@ -130,20 +191,20 @@
 @layer utilities {
   .scrollbar-glass {
     scrollbar-width: thin;
-    scrollbar-color: rgba(255, 255, 255, 0.16) transparent;
+    scrollbar-color: hsl(var(--muted-foreground) / 0.4) transparent;
   }
 }
 
 ::-webkit-scrollbar { width: 10px; height: 10px; }
 ::-webkit-scrollbar-track { background: transparent; }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: hsl(var(--muted-foreground) / 0.35);
   border-radius: 999px;
   border: 2px solid transparent;
   background-clip: padding-box;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.26);
+  background: hsl(var(--muted-foreground) / 0.6);
   background-clip: padding-box;
 }
 
