@@ -22,8 +22,8 @@ npm run preview    # anteprima della build
 
 ```bash
 npm run electron:dev   # finestra desktop (avviare prima `npm run dev`)
-npm run dist:mac       # DMG + ZIP per macOS in release/
-npm run dist:win       # installer NSIS + ZIP per Windows in release/
+npm run dist:mac       # DMG per macOS in release/
+npm run dist:win       # installer NSIS per Windows in release/
 npm run dist:all       # entrambe le piattaforme
 ```
 

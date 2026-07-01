@@ -14,12 +14,15 @@ npm install
 npm run dev            # http://localhost:5173
 npm run build          # dist/
 npm run electron:dev   # finestra desktop (avviare prima `npm run dev`)
-npm run dist:mac       # DMG macOS  |  npm run dist:win  # installer Windows
+npm run dist:mac       # DMG macOS
+npm run dist:win       # installer Windows NSIS
+npm run dist:all       # mac + win in un colpo (no publish)
 ```
-Release GitHub (richiede `gh auth login`):
+Release GitHub (richiede `gh` CLI — installa con `brew install gh` e poi `gh auth login`):
 ```bash
-# bump "version" in package.json, poi:
+# 1. bump "version" in package.json (e aggiorna "Stato attuale" in CLAUDE.md), poi:
 GH_TOKEN="$(gh auth token)" npx electron-builder --mac --win --x64 --publish always
+# 2. electron-builder crea la release come BOZZA → renderla pubblica:
 gh release edit vX.Y.Z -R alemattioli98/orvieto-cunicoli --draft=false --latest
 ```
 electron-builder crea una release **bozza** → va resa pubblica con `gh release edit ... --draft=false`, altrimenti electron-updater la ignora.
@@ -56,4 +59,12 @@ electron-builder crea una release **bozza** → va resa pubblica con `gh release
 - **macOS NON firmato** → su Mac l'auto-update non parte (serve Apple Developer ID + notarizzazione); il DMG si installa a mano. Windows x64 aggiorna in automatico. macOS build è **x64** (gira su Apple Silicon via Rosetta); per arm64/universale o Windows arm64 aggiungere i flag arch.
 
 ## Stato attuale
-Versione **2.2.1** (bump fatto in package.json) con tema chiaro di sistema — da pubblicare se non già fatto. Ultima release pubblica su GitHub: v2.2.0.
+Versione **2.3.2** — pubblicata su GitHub come latest release ✓.
+Novità recenti:
+- **2.3.0** — leggenda simboli cunicoli nella mappa (`TunnelMapModal`, immagine `public/tunnel-legend.png`)
+- **2.3.1** — tema chiaro/scuro di sistema (`prefers-color-scheme`); superfici documento seguono OS, chrome tour e modali restano vetro scuro
+- **2.3.2** — pulizia repo: rimossa cartella residua `base44` (piattaforma di origine, non usata dall'app); aggiunti `description`/`author` in package.json (silenzia i warning del build); README allineato (niente più ZIP)
+
+Le app Windows con versioni precedenti trovano l'aggiornamento automaticamente al prossimo avvio.
+
+**Note tecniche per il build:** `electron` in devDependencies va pinnato alla versione **esatta** (es. `"33.4.11"`, non `"^33.4.11"`) altrimenti electron-builder non riesce a calcolare la versione. Il `vite build` va eseguito **prima** di electron-builder (o usare i `npm run dist:*` che lo fanno già).

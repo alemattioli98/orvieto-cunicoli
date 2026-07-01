@@ -1,8 +1,10 @@
 {
   "name": "orvieto-cunicoli",
   "private": true,
-  "version": "2.3.1",
+  "version": "2.3.2",
   "type": "module",
+  "description": "Tour virtuale 360° dei cunicoli di Orvieto — app desktop standalone con editor integrato.",
+  "author": "Alessandro Mattioli <alexmattioli98@gmail.com>",
   "main": "electron/main.cjs",
   "scripts": {
     "dev": "vite",
@@ -118,7 +120,7 @@
     "@types/react-dom": "^18.2.22",
     "@vitejs/plugin-react": "^4.3.4",
     "autoprefixer": "^10.4.20",
-    "electron": "^33.4.11",
+    "electron": "33.4.11",
     "electron-builder": "^25.1.8",
     "eslint": "^9.19.0",
     "eslint-plugin-react": "^7.37.4",
@@ -129,5 +131,10 @@
     "tailwindcss": "^3.4.17",
     "typescript": "^5.8.2",
     "vite": "^6.1.0"
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "esbuild@0.25.12": true,
+    "fsevents@2.3.3": true
   }
 }
